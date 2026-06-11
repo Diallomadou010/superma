@@ -6,10 +6,19 @@ Application web de gestion de supérette développée avec Laravel.
 
 - Installation initiale du squelette Laravel 13.15.0.
 - Environnement local configuré avec PHP 8.4.
-- dépendances Composer installées dans `vendor`.
+- Dépendances Composer installées dans `vendor`.
 - Clé d'application Laravel générée avec `php artisan key:generate`.
 - Fichier `.env` préparé pour une connexion MySQL locale.
-- Aucune entité métier (`models`) supplémentaires n'a encore été créée : cela sera fait après le commit initial.
+- Authentification installée avec Laravel Breeze.
+- Modèles et migrations créés pour : catégories, produits, clients, fournisseurs, ventes, lignes de vente et mouvements de stock.
+- Interface d'administration Blade disponible pour les ressources principales.
+- Seeder réaliste ajouté pour données de démonstration.
+
+## Branches Git importantes
+
+- `main` : branche principale avec l'état actuel du projet.
+- `enigma` : branche de travail active.
+- `mr_uknown` : branche de travail secondaire disponible.
 
 ## Stack technique
 
