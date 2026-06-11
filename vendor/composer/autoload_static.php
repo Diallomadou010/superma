@@ -134,6 +134,7 @@ class ComposerStaticInit36793882908b6cbdd344b5a4840231db
             'Laravel\\Prompts\\' => 16,
             'Laravel\\Pao\\' => 12,
             'Laravel\\Pail\\' => 13,
+            'Laravel\\Breeze\\' => 15,
             'Laravel\\AgentDetector\\' => 22,
         ),
         'I' =>
@@ -432,6 +433,10 @@ class ComposerStaticInit36793882908b6cbdd344b5a4840231db
         array (
             0 => __DIR__ . '/..' . '/laravel/pail/src',
         ),
+        'Laravel\\Breeze\\' =>
+        array (
+            0 => __DIR__ . '/..' . '/laravel/breeze/src',
+        ),
         'Laravel\\AgentDetector\\' =>
         array (
             0 => __DIR__ . '/..' . '/laravel/agent-detector/src',
@@ -533,8 +538,27 @@ class ComposerStaticInit36793882908b6cbdd344b5a4840231db
     );
 
     public static $classMap = array (
+        'App\\Http\\Controllers\\Admin\\CategorieController' => __DIR__ . '/../..' . '/app/Http/Controllers/Admin/CategorieController.php',
+        'App\\Http\\Controllers\\Admin\\ClientController' => __DIR__ . '/../..' . '/app/Http/Controllers/Admin/ClientController.php',
+        'App\\Http\\Controllers\\Admin\\DashboardController' => __DIR__ . '/../..' . '/app/Http/Controllers/Admin/DashboardController.php',
+        'App\\Http\\Controllers\\Admin\\FournisseurController' => __DIR__ . '/../..' . '/app/Http/Controllers/Admin/FournisseurController.php',
+        'App\\Http\\Controllers\\Admin\\ProduitController' => __DIR__ . '/../..' . '/app/Http/Controllers/Admin/ProduitController.php',
+        'App\\Http\\Controllers\\Api\\CategorieController' => __DIR__ . '/../..' . '/app/Http/Controllers/Api/CategorieController.php',
+        'App\\Http\\Controllers\\Api\\ClientController' => __DIR__ . '/../..' . '/app/Http/Controllers/Api/ClientController.php',
+        'App\\Http\\Controllers\\Api\\FournisseurController' => __DIR__ . '/../..' . '/app/Http/Controllers/Api/FournisseurController.php',
+        'App\\Http\\Controllers\\Api\\LigneVenteController' => __DIR__ . '/../..' . '/app/Http/Controllers/Api/LigneVenteController.php',
+        'App\\Http\\Controllers\\Api\\MouvementStockController' => __DIR__ . '/../..' . '/app/Http/Controllers/Api/MouvementStockController.php',
+        'App\\Http\\Controllers\\Api\\ProduitController' => __DIR__ . '/../..' . '/app/Http/Controllers/Api/ProduitController.php',
+        'App\\Http\\Controllers\\Api\\VenteController' => __DIR__ . '/../..' . '/app/Http/Controllers/Api/VenteController.php',
         'App\\Http\\Controllers\\Controller' => __DIR__ . '/../..' . '/app/Http/Controllers/Controller.php',
+        'App\\Models\\Categorie' => __DIR__ . '/../..' . '/app/Models/Categorie.php',
+        'App\\Models\\Client' => __DIR__ . '/../..' . '/app/Models/Client.php',
+        'App\\Models\\Fournisseur' => __DIR__ . '/../..' . '/app/Models/Fournisseur.php',
+        'App\\Models\\LigneVente' => __DIR__ . '/../..' . '/app/Models/LigneVente.php',
+        'App\\Models\\MouvementStock' => __DIR__ . '/../..' . '/app/Models/MouvementStock.php',
+        'App\\Models\\Produit' => __DIR__ . '/../..' . '/app/Models/Produit.php',
         'App\\Models\\User' => __DIR__ . '/../..' . '/app/Models/User.php',
+        'App\\Models\\Vente' => __DIR__ . '/../..' . '/app/Models/Vente.php',
         'App\\Providers\\AppServiceProvider' => __DIR__ . '/../..' . '/app/Providers/AppServiceProvider.php',
         'Attribute' => __DIR__ . '/..' . '/symfony/polyfill-php80/Resources/stubs/Attribute.php',
         'Brick\\Math\\BigDecimal' => __DIR__ . '/..' . '/brick/math/src/BigDecimal.php',
@@ -3079,6 +3103,12 @@ class ComposerStaticInit36793882908b6cbdd344b5a4840231db
         'Laravel\\AgentDetector\\AgentDetector' => __DIR__ . '/..' . '/laravel/agent-detector/src/AgentDetector.php',
         'Laravel\\AgentDetector\\AgentResult' => __DIR__ . '/..' . '/laravel/agent-detector/src/AgentResult.php',
         'Laravel\\AgentDetector\\KnownAgent' => __DIR__ . '/..' . '/laravel/agent-detector/src/KnownAgent.php',
+        'Laravel\\Breeze\\BreezeServiceProvider' => __DIR__ . '/..' . '/laravel/breeze/src/BreezeServiceProvider.php',
+        'Laravel\\Breeze\\Console\\InstallCommand' => __DIR__ . '/..' . '/laravel/breeze/src/Console/InstallCommand.php',
+        'Laravel\\Breeze\\Console\\InstallsApiStack' => __DIR__ . '/..' . '/laravel/breeze/src/Console/InstallsApiStack.php',
+        'Laravel\\Breeze\\Console\\InstallsBladeStack' => __DIR__ . '/..' . '/laravel/breeze/src/Console/InstallsBladeStack.php',
+        'Laravel\\Breeze\\Console\\InstallsInertiaStacks' => __DIR__ . '/..' . '/laravel/breeze/src/Console/InstallsInertiaStacks.php',
+        'Laravel\\Breeze\\Console\\InstallsLivewireStack' => __DIR__ . '/..' . '/laravel/breeze/src/Console/InstallsLivewireStack.php',
         'Laravel\\Pail\\Console\\Commands\\PailCommand' => __DIR__ . '/..' . '/laravel/pail/src/Console/Commands/PailCommand.php',
         'Laravel\\Pail\\Contracts\\Printer' => __DIR__ . '/..' . '/laravel/pail/src/Contracts/Printer.php',
         'Laravel\\Pail\\File' => __DIR__ . '/..' . '/laravel/pail/src/File.php',
