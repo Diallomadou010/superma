@@ -35,6 +35,7 @@
                             <td class="px-4 py-4">
                                 <div class="flex flex-wrap gap-2">
                                     <a href="{{ route('admin.ventes.edit', $vente) }}" class="rounded-md border border-slate-200 bg-slate-100 px-3 py-2 text-xs text-slate-700 hover:bg-slate-200">Modifier</a>
+                                    <a href="{{ route('admin.ventes.ticket', $vente) }}" target="_blank" class="rounded-md border border-slate-200 bg-slate-100 px-3 py-2 text-xs text-slate-700 hover:bg-slate-200">Ticket</a>
                                     <form action="{{ route('admin.ventes.destroy', $vente) }}" method="POST" class="inline">
                                         @csrf
                                         @method('DELETE')

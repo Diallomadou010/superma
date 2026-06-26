@@ -33,7 +33,10 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
     Route::resource('produits', ProduitController::class);
     Route::resource('clients', ClientController::class);
     Route::resource('fournisseurs', FournisseurController::class);
+    Route::get('ventes/caisse', [VenteController::class, 'caisse'])->name('ventes.caisse');
+    Route::post('ventes/caisse', [VenteController::class, 'store'])->name('ventes.caisse.store');
     Route::resource('ventes', VenteController::class);
+    Route::get('ventes/{vente}/ticket', [VenteController::class, 'ticket'])->name('ventes.ticket');
     Route::resource('mouvements-stock', MouvementStockController::class);
     Route::resource('lignes-ventes', LigneVenteController::class);
 });
