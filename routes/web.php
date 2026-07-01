@@ -8,6 +8,7 @@ use App\Http\Controllers\FournisseurController;
 use App\Http\Controllers\VenteController;
 use App\Http\Controllers\CategorieController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\TicketController;
 
 /*
 |--------------------------------------------------------------------------
@@ -49,23 +50,29 @@ Route::middleware('auth')->group(function () {
     // PRODUITS
     Route::resource('produits', ProductController::class);
 
-     // CATEGORIES
-    Route::resource('categories', CategorieController::class);
+    // CATEGORIES, CLIENTS, FOURNISSEURS : gestion réservée aux administrateurs
+    Route::middleware(\App\Http\Middleware\EnsureUserIsAdmin::class)->group(function () {
+        Route::resource('categories', CategorieController::class);
+        Route::resource('clients', ClientController::class);
+        Route::post('/clients/{client}/remboursement', [ClientController::class, 'remboursement'])
+            ->name('clients.remboursement');
+        Route::resource('fournisseurs', FournisseurController::class);
 
+        // 👨‍💼 UTILISATEURS (accès réservé aux administrateurs)
+        Route::resource('users', UserController::class)->except(['show']);
+        // Changer le rôle d'un utilisateur
+        Route::post('/users/{user}/role', [UserController::class, 'updateRole'])
+            ->name('users.update.role');
+    });
 
-    // CLIENTS
-    Route::resource('clients', ClientController::class);
-
-
-    // REMBOURSEMENT
-    Route::post('/clients/{client}/remboursement', [ClientController::class, 'remboursement'])
-    ->name('clients.remboursement');
-
-    // FOURNISSEURS
-    Route::resource('fournisseurs', FournisseurController::class);
-
-    // 👨‍💼 UTILISATEURS
-    Route::resource('users', UserController::class)->except(['show']);
+    /*
+    |--------------------------------------------------------------------------
+    | ⚡ TOGGLE PRODUIT ACTIF
+    |--------------------------------------------------------------------------
+    */
+    Route::patch('/produits/{produit}/toggle-actif', [ProductController::class, 'toggleActif'])
+        ->middleware(\App\Http\Middleware\EnsureUserIsAdmin::class)
+        ->name('produits.toggle-actif');
 
     /*
     |--------------------------------------------------------------------------
@@ -81,16 +88,15 @@ Route::middleware('auth')->group(function () {
 
     // 📊 Historique ventes (lecture seule)
     Route::get('/ventes', [VenteController::class, 'index'])->name('ventes.index');
+    Route::delete('/ventes/{vente}', [VenteController::class, 'destroy'])->name('ventes.destroy');
+
+    // Impression de ticket
+    Route::get('/pos/ticket/{vente}', [TicketController::class, 'show'])
+        ->name('pos.ticket');
+    Route::get('/pos/receipt/{vente}', [TicketController::class, 'show'])
+        ->name('pos.receipt');
 
 });
-
-/*
-|--------------------------------------------------------------------------
-| ⚡ TOGGLE PRODUIT ACTIF
-|--------------------------------------------------------------------------
-*/
-Route::patch('/produits/{produit}/toggle-actif', [ProductController::class, 'toggleActif'])
-    ->name('produits.toggle-actif');
 
 /*
 |--------------------------------------------------------------------------

@@ -21,8 +21,16 @@
         <input type="email" name="email" placeholder="Email"
                class="w-full border p-2 rounded">
 
-        <input type="password" name="password" placeholder="Mot de passe"
-               class="w-full border p-2 rounded">
+         <select name="role" class="w-full border p-2 rounded">
+             <option value="caissier">Caissier</option>
+             <option value="admin">Administrateur</option>
+         </select>
+
+         <input type="password" name="password" placeholder="Mot de passe"
+             class="w-full border p-2 rounded">
+
+         <input type="password" name="password_confirmation" placeholder="Confirmation du mot de passe"
+             class="w-full border p-2 rounded">
 
         <button class="bg-blue-600 text-white px-4 py-2 rounded w-full hover:bg-blue-700">
             Créer

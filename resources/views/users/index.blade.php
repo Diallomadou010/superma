@@ -26,6 +26,7 @@
                 <tr>
                     <th class="p-3">Nom</th>
                     <th class="p-3">Email</th>
+                    <th class="p-3">Rôle</th>
                     <th class="p-3">Actions</th>
                 </tr>
             </thead>
@@ -35,6 +36,16 @@
                 <tr class="border-t">
                     <td class="p-3">{{ $user->name }}</td>
                     <td class="p-3">{{ $user->email }}</td>
+                    <td class="p-3">
+                        <form action="{{ route('users.update.role', $user) }}" method="POST" class="flex gap-2 items-center">
+                            @csrf
+                            <select name="role" class="border p-1 rounded text-sm">
+                                <option value="caissier" {{ $user->role === 'caissier' ? 'selected' : '' }}>Caissier</option>
+                                <option value="admin" {{ $user->role === 'admin' ? 'selected' : '' }}>Admin</option>
+                            </select>
+                            <button class="bg-gray-600 text-white px-2 py-1 rounded text-sm">OK</button>
+                        </form>
+                    </td>
 
                     <td class="p-3 flex gap-2">
                         <a href="{{ route('users.edit', $user) }}"

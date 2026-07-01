@@ -67,4 +67,6 @@ class Vente extends Model
         $vente->reference = 'VTE-' . now()->format('YmdHis') . '-' . strtoupper(Str::random(5));
     });
 }
+
+  
 }

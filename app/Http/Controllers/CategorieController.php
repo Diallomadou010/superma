@@ -7,6 +7,11 @@ use Illuminate\Http\Request;
 
 class CategorieController extends Controller
 {
+    public function __construct()
+    {
+        $this->authorizeResource(Categorie::class, 'categorie');
+    }
+
     public function index()
     {
         $categories = Categorie::withCount('products')->latest()->paginate(15);
