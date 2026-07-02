@@ -14,12 +14,14 @@ Application web de gestion de supérette développée avec Laravel. POS/Caisse a
 
 ### 2. **Base de données & Modèles**
 - ✅ **8 tables créées** : users, categories, fournisseurs, clients, produits, ventes, ligne_ventes, mouvement_stocks
-- ✅ **9 migrations** exécutées et validées
+- ✅ **9 migrations** exécutées et validées (toutes EXÉCUTÉES sur MySQL)
 - ✅ **Date d'expiration produits** :
   - Colonne `date_expiration` (nullable date)
   - Colonne `alerte_expiration` (boolean) pour alertes < 7 jours
-  - Intégration dans le modèle `Produit`
-- ✅ Tous les modèles avec relations :
+  - Intégration complète dans le modèle `Produit` (fillable + casts)
+  - Validation dans ProduitController (format YYYY-MM-DD)
+  - Migration exécutée avec succès le 2026-07-02
+- ✅ **Tous les modèles avec relations** :
   - `Vente` → Client, User, LignesVente
   - `Produit` → Categorie, Fournisseur, Mouvements de stock
   - `LigneVente` → Vente, Produit
@@ -77,7 +79,19 @@ Application web de gestion de supérette développée avec Laravel. POS/Caisse a
 - ✅ Enregistrement automatique MouvementStock à chaque sortie
 - ✅ Appel à `Enter` pour ajouter rapidement au panier
 
-### 6. **Tickets PDF & Téléchargement**
+### 6. **Système d'Alerte d'Expiration des Produits**
+- ✅ **Colonne date_expiration** dans formulaires produits (optionnel)
+- ✅ **Badges visuels intelligents** dans la liste des produits :
+  - 🟢 **Badge vert** `✓ dd/mm/yyyy` : produit valide avec date d'expiration
+  - 🟠 **Badge orange** `⚠ X jour(s)` : expiration imminente (0-7 jours)
+  - 🔴 **Badge rouge** `✕ Expiré` : produit expiré
+  - **Tiret** `—` : pas de date d'expiration définie
+- ✅ **Validation côté serveur** : format YYYY-MM-DD dans formulaires
+- ✅ **Calcul automatique jours restants** : via `Carbon::diffInDays()`
+- ✅ **Responsive design** : badges adaptés au layout mobile/desktop
+- ✅ **Intégration ProduitController** : validation en store() et update()
+
+### 7. **Tickets PDF & Téléchargement**
 - ✅ **Package barryvdh/laravel-dompdf** installé et configuré
 - ✅ Vue de ticket PDF : `resources/views/admin/ventes/ticket.blade.php`
   - Affichage détails vente (numéro, date, client)
@@ -88,7 +102,7 @@ Application web de gestion de supérette développée avec Laravel. POS/Caisse a
 - ✅ Lien de téléchargement direct dans page de succès
 - ✅ Page de confirmation après vente créée (`caisse-success.blade.php`)
 
-### 7. **Système de Logging & Audit**
+### 8. **Système de Logging & Audit**
 - ✅ **Canal de log dédié** `sales` configuré dans `config/logging.php`
 - ✅ **ActivityLogger helper** créé : `app/Logging/ActivityLogger.php`
   - `info()` pour actions normales
@@ -101,7 +115,7 @@ Application web de gestion de supérette développée avec Laravel. POS/Caisse a
   - Contexte : user_id, vente_id, client_id
 - ✅ Fichier logs : `storage/logs/sales.log` opérationnel
 
-### 8. **Seeders & Données Réalistes**
+### 9. **Seeders & Données Réalistes**
 - ✅ **DatabaseSeeder** orchestrant tous les seeders
 - ✅ **UserSeeder** : 1 user admin + 5 users clients
 - ✅ **CategorieSeeder** : 5 catégories (Épicerie, Laiterie, Boulangerie, Boissons, Hygiène)
@@ -113,7 +127,7 @@ Application web de gestion de supérette développée avec Laravel. POS/Caisse a
 - ✅ Seeders idempotentes (pas de doublons)
 - ✅ `php artisan db:seed` validé sans erreur
 
-### 9. **Interface Admin Professionnelle**
+### 10. **Interface Admin Professionnelle**
 - ✅ **Navigation admin cohérente** (layout.blade.php)
 - ✅ **Liens vers tous les modules** : Dashboard, Catégories, Produits, Clients, Fournisseurs, Ventes, **Caisse**, Lignes de vente, Stock
 - ✅ **Notifications session** (success, error, ticket_url)
@@ -123,7 +137,7 @@ Application web de gestion de supérette développée avec Laravel. POS/Caisse a
   - `caisse.blade.php` : formulaire POS interactif refondé
   - `caisse-success.blade.php` : confirmation après vente
 
-### 10. **Validations & Gestion d'erreur**
+### 11. **Validations & Gestion d'erreur**
 - ✅ Validation des données caisse avec Laravel validation rules
 - ✅ Vérification stock avant création ligne
 - ✅ Gestion exception stock insuffisant (message clair)
@@ -131,12 +145,14 @@ Application web de gestion de supérette développée avec Laravel. POS/Caisse a
 - ✅ Validation quantité > 0 et prix >= 0
 - ✅ Redirection avec messages d'erreur après exception
 
-### 11. **État de la base de données**
-- ✅ Migrations status : **toutes exécutées** (batch 1)
+### 12. **État de la base de données**
+- ✅ Migrations status : **TOUTES EXÉCUTÉES** (batches 1 & 2)
+- ✅ Migration date_expiration exécutée avec succès le 2026-07-02
 - ✅ Connexion MySQL validée avec `php artisan tinker`
-- ✅ Base `superette` opérationnelle
+- ✅ Base `superette` opérationnel avec 8 tables
 - ✅ Tables avec données de test (seeders)
 - ✅ Logs d'activité enregistrés et consultables
+- ✅ Colonnes date_expiration et alerte_expiration actives dans produits table
 
 ## 🔄 Commandes de démarrage
 
@@ -168,15 +184,22 @@ Password: password
 
 ## 🎯 Prochaines améliorations
 
-- [ ] Refonte complète du design des vues (actuellement basique)
-- [ ] Page de connexion avec branding
-- [ ] Dashboard avec statistiques (ventes/jour, top produits, etc.)
+### ✅ Terminées dans cette phase
+- [x] Refonte complète du design des vues
+- [x] Dashboard avec statistiques (ventes, clients, catégories, produits)
+- [x] Page d'accueil professionnelle (sans défauts Laravel)
+- [x] Système d'alerte d'expiration produits
+
+### 🔄 À explorer
 - [ ] Amélioration UX caisse (autocomplete produits, clavier numérique, etc.)
-- [ ] Rapports de ventes (journaliers, mensuels)
+- [ ] Rapports de ventes (journaliers, mensuels, PDF export)
 - [ ] Gestion clients avancée (historique achat, crédit, etc.)
-- [ ] Paramètres admin (taux taxe, conditions paiement, etc.)
-- [ ] API REST pour intégrations externes
+- [ ] Paramètres admin (taux taxe, conditions paiement, devises, etc.)
+- [ ] API REST pour intégrations externes (POS mobiles, etc.)
 - [ ] Tests unitaires & fonctionnels
+- [ ] Intégration alertes expiration en caisse (empêcher vente produits expirés)
+- [ ] Dashboard avec alertes produits expirés
+- [ ] Export données (CSV, Excel, PDF)
 
 ## Branches Git importantes
 
