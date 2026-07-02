@@ -27,7 +27,7 @@
                 <tbody class="divide-y divide-slate-200">
                     @forelse ($produits as $produit)
                         @php
-                            $daysUntilExpiry = $produit->date_expiration ? \Carbon\Carbon::now()->diffInDays($produit->date_expiration, false) : null;
+                            $daysUntilExpiry = $produit->date_expiration ? (int)\Carbon\Carbon::now()->diffInDays($produit->date_expiration, false) : null;
                             $isExpired = $daysUntilExpiry !== null && $daysUntilExpiry < 0;
                             $isExpiringSoon = $daysUntilExpiry !== null && $daysUntilExpiry >= 0 && $daysUntilExpiry <= 7;
                         @endphp
