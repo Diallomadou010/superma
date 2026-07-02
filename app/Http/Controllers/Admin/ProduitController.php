@@ -43,6 +43,7 @@ class ProduitController extends Controller
             'stock_minimum' => 'nullable|integer|min:0',
             'actif' => 'sometimes|boolean',
             'code_barres' => 'nullable|string|max:100',
+            'date_expiration' => 'nullable|date|date_format:Y-m-d',
         ]);
 
         Produit::create($data);
@@ -76,6 +77,7 @@ class ProduitController extends Controller
             'stock_minimum' => 'nullable|integer|min:0',
             'actif' => 'sometimes|boolean',
             'code_barres' => 'nullable|string|max:100',
+            'date_expiration' => 'nullable|date|date_format:Y-m-d',
         ]);
 
         $produit->update($data);

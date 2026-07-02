@@ -73,6 +73,12 @@
                         <input type="text" name="code_barres" value="{{ old('code_barres', $produit->code_barres) }}" class="mt-2 w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-900 shadow-sm focus:border-slate-400 focus:outline-none">
                         @error('code_barres')<p class="mt-2 text-xs text-red-600">{{ $message }}</p>@enderror
                     </label>
+                    <label class="block text-sm font-medium text-slate-700">
+                        Date d'expiration
+                        <input type="date" name="date_expiration" value="{{ old('date_expiration', $produit->date_expiration?->format('Y-m-d')) }}" class="mt-2 w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-900 shadow-sm focus:border-slate-400 focus:outline-none">
+                        <p class="mt-1 text-xs text-slate-500">Optionnel. Aujourd'hui: {{ now()->format('d/m/Y') }}</p>
+                        @error('date_expiration')<p class="mt-2 text-xs text-red-600">{{ $message }}</p>@enderror
+                    </label>
                     <label class="flex items-center gap-3 text-sm font-medium text-slate-700">
                         <input type="hidden" name="actif" value="0">
                         <input type="checkbox" name="actif" value="1" @checked(old('actif', $produit->actif)) class="h-5 w-5 rounded border-slate-200 text-slate-900 focus:ring-slate-900">
