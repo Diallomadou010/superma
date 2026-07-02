@@ -1,6 +1,6 @@
 # masuperette
 
-Application web de gestion de supérette développée avec Laravel. POS/Caisse avec tickets PDF, gestion du stock en temps réel et logging des ventes.
+Application web de gestion de supérette développée avec Laravel. POS/Caisse avec tickets PDF, gestion du stock en temps réel, logging des ventes et date d'expiration des produits.
 
 ## ✅ Réalisations complètes
 
@@ -13,8 +13,12 @@ Application web de gestion de supérette développée avec Laravel. POS/Caisse a
 - ✅ Interface d'administration Blade responsive
 
 ### 2. **Base de données & Modèles**
-- ✅ **7 tables créées** : users, categories, fournisseurs, clients, produits, ventes, ligne_ventes, mouvement_stocks
-- ✅ **8 migrations** exécutées et validées
+- ✅ **8 tables créées** : users, categories, fournisseurs, clients, produits, ventes, ligne_ventes, mouvement_stocks
+- ✅ **9 migrations** exécutées et validées
+- ✅ **Date d'expiration produits** :
+  - Colonne `date_expiration` (nullable date)
+  - Colonne `alerte_expiration` (boolean) pour alertes < 7 jours
+  - Intégration dans le modèle `Produit`
 - ✅ Tous les modèles avec relations :
   - `Vente` → Client, User, LignesVente
   - `Produit` → Categorie, Fournisseur, Mouvements de stock
@@ -22,7 +26,24 @@ Application web de gestion de supérette développée avec Laravel. POS/Caisse a
   - `MouvementStock` → Produit, User
 - ✅ Timestamps et soft deletes configurés
 
-### 3. **Contrôleurs & Routes Admin**
+### 3. **Système de Design Professionnel**
+- ✅ **Palette Tailwind personnalisée** :
+  - Couleurs primaires bleu (5485ff, 4366e8, 364cd4)
+  - Couleurs grises (slate) harmonisées
+  - Espacements variables (xs, sm, md, lg, xl, 2xl)
+  - Ombres et border-radius cohérents
+- ✅ **Sidebar administrative** :
+  - Navigation sombre (slate-900)
+  - Sections organisées (Catalogue, Ventes, Données)
+  - Active state avec couleur primaire
+  - Caisse (POS) en vert émeraude
+  - Responsive (cachée sur mobile)
+- ✅ **Pages refondées** :
+  - `welcome.blade.php` : page d'accueil professionnelle avec features
+  - `dashboard.blade.php` : tableau de bord avec statistiques
+  - Layout admin cohérent et intuitif
+
+### 4. **Contrôleurs & Routes Admin**
 - ✅ **Route resource complète** pour ventes (index, create, show, edit, update, destroy)
 - ✅ **CategorieController** (CRUD complet)
 - ✅ **ProduitController** (CRUD complet)
@@ -30,31 +51,33 @@ Application web de gestion de supérette développée avec Laravel. POS/Caisse a
 - ✅ **FournisseurController** (CRUD complet)
 - ✅ **VenteController** extensions :
   - `store()` pour caisse avec gestion de stock et transaction
-  - `caisse()` pour le formulaire POS
+  - `caisse()` pour le formulaire POS refondé
   - `ticket()` pour génération PDF
 - ✅ LigneVenteController et MouvementStockController (CRUD)
 - ✅ Toutes les routes protégées avec middleware `auth`
 
-### 4. **Système POS/Caisse**
-- ✅ Page caisse complète : `/admin/ventes/caisse`
+### 5. **Système POS/Caisse (Refondé)**
+- ✅ **Page caisse complète** : `/admin/ventes/caisse`
+- ✅ **Layout 2 colonnes** : panier gauche, résumé droit
 - ✅ Sélection dynamique de clients et produits
 - ✅ Tableau d'ajout de lignes avec :
   - Sélection produit + quantité + remise
   - Validation du stock disponible avant ajout
   - Calcul automatique du prix total par ligne
-  - Suppression de lignes
+  - Suppression de lignes avec bouton ✕
 - ✅ **Calculs automatiques** :
   - Sous-total (somme des lignes)
   - Taxe 5.5% (calcul automatique)
-  - Total final
-- ✅ Gestion des erreurs :
+  - Total TTC en bleu primaire large
+- ✅ **Gestion des erreurs** :
   - Message friendly si stock insuffisant
   - Validation des quantités et prix
   - Rollback transaction en cas d'erreur
 - ✅ Décrémentation automatique du stock après vente
 - ✅ Enregistrement automatique MouvementStock à chaque sortie
+- ✅ Appel à `Enter` pour ajouter rapidement au panier
 
-### 5. **Tickets PDF & Téléchargement**
+### 6. **Tickets PDF & Téléchargement**
 - ✅ **Package barryvdh/laravel-dompdf** installé et configuré
 - ✅ Vue de ticket PDF : `resources/views/admin/ventes/ticket.blade.php`
   - Affichage détails vente (numéro, date, client)
@@ -63,9 +86,9 @@ Application web de gestion de supérette développée avec Laravel. POS/Caisse a
 - ✅ Route de téléchargement : `GET admin/ventes/{vente}/ticket`
 - ✅ Auto-téléchargement après création vente
 - ✅ Lien de téléchargement direct dans page de succès
-- ✅ Page de confirmation après vente créée
+- ✅ Page de confirmation après vente créée (`caisse-success.blade.php`)
 
-### 6. **Système de Logging & Audit**
+### 7. **Système de Logging & Audit**
 - ✅ **Canal de log dédié** `sales` configuré dans `config/logging.php`
 - ✅ **ActivityLogger helper** créé : `app/Logging/ActivityLogger.php`
   - `info()` pour actions normales
@@ -78,9 +101,9 @@ Application web de gestion de supérette développée avec Laravel. POS/Caisse a
   - Contexte : user_id, vente_id, client_id
 - ✅ Fichier logs : `storage/logs/sales.log` opérationnel
 
-### 7. **Seeders & Données Réalistes**
+### 8. **Seeders & Données Réalistes**
 - ✅ **DatabaseSeeder** orchestrant tous les seeders
-- ✅ **UserSeeder** : créé 1 user admin + 5 users clients
+- ✅ **UserSeeder** : 1 user admin + 5 users clients
 - ✅ **CategorieSeeder** : 5 catégories (Épicerie, Laiterie, Boulangerie, Boissons, Hygiène)
 - ✅ **FournisseurSeeder** : 5 fournisseurs réalistes
 - ✅ **ClientSeeder** : 10 clients avec SIRET/SIREN
@@ -90,17 +113,17 @@ Application web de gestion de supérette développée avec Laravel. POS/Caisse a
 - ✅ Seeders idempotentes (pas de doublons)
 - ✅ `php artisan db:seed` validé sans erreur
 
-### 8. **Interface Admin**
-- ✅ Navigation admin complète (layout.blade.php)
-- ✅ Liens vers tous les modules : Dashboard, Catégories, Produits, Clients, Fournisseurs, Ventes, **Caisse**, Lignes de vente, Mouvements
-- ✅ Notifications session (success, error, ticket_url)
-- ✅ Responsive design Tailwind CSS
+### 9. **Interface Admin Professionnelle**
+- ✅ **Navigation admin cohérente** (layout.blade.php)
+- ✅ **Liens vers tous les modules** : Dashboard, Catégories, Produits, Clients, Fournisseurs, Ventes, **Caisse**, Lignes de vente, Stock
+- ✅ **Notifications session** (success, error, ticket_url)
+- ✅ **Responsive design** Tailwind CSS
 - ✅ Pages listées :
   - `index.blade.php` : liste des ventes avec lien ticket
-  - `caisse.blade.php` : formulaire POS interactif
+  - `caisse.blade.php` : formulaire POS interactif refondé
   - `caisse-success.blade.php` : confirmation après vente
 
-### 9. **Validations & Gestion d'erreur**
+### 10. **Validations & Gestion d'erreur**
 - ✅ Validation des données caisse avec Laravel validation rules
 - ✅ Vérification stock avant création ligne
 - ✅ Gestion exception stock insuffisant (message clair)
@@ -108,7 +131,7 @@ Application web de gestion de supérette développée avec Laravel. POS/Caisse a
 - ✅ Validation quantité > 0 et prix >= 0
 - ✅ Redirection avec messages d'erreur après exception
 
-### 10. **État de la base de données**
+### 11. **État de la base de données**
 - ✅ Migrations status : **toutes exécutées** (batch 1)
 - ✅ Connexion MySQL validée avec `php artisan tinker`
 - ✅ Base `superette` opérationnelle

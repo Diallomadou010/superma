@@ -20,6 +20,8 @@ class Produit extends Model
         'stock_minimum',
         'actif',
         'code_barres',
+        'date_expiration',
+        'alerte_expiration',
     ];
 
     protected $casts = [
@@ -28,6 +30,8 @@ class Produit extends Model
         'stock' => 'integer',
         'stock_minimum' => 'integer',
         'actif' => 'boolean',
+        'alerte_expiration' => 'boolean',
+        'date_expiration' => 'date',
     ];
 
     public function categorie(): BelongsTo
