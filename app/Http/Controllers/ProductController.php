@@ -9,6 +9,11 @@ use Illuminate\Http\Request;
 
 class ProductController extends Controller
 {
+    public function __construct()
+    {
+        $this->authorizeResource(Product::class, 'produit');
+    }
+
     public function index(Request $request)
     {
         $query = Product::with('categorie');
@@ -113,14 +118,16 @@ class ProductController extends Controller
     }
 
     public function toggleActif(Product $produit)
-{
-    $produit->update(['actif' => !$produit->actif]);
+    {
+        $this->authorize('update', $produit);
 
-    $etat = $produit->actif ? 'activé' : 'désactivé';
+        $produit->update(['actif' => !$produit->actif]);
 
-    return redirect()->back()
-        ->with('success', "Produit {$etat}.");
-}
+        $etat = $produit->actif ? 'activé' : 'désactivé';
+
+        return redirect()->back()
+            ->with('success', "Produit {$etat}.");
+    }
 
 
 

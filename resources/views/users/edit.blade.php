@@ -22,6 +22,17 @@
         <input type="email" name="email" value="{{ $user->email }}"
                class="w-full border p-2 rounded">
 
+         <select name="role" class="w-full border p-2 rounded">
+             <option value="caissier" {{ $user->role === 'caissier' ? 'selected' : '' }}>Caissier</option>
+             <option value="admin" {{ $user->role === 'admin' ? 'selected' : '' }}>Administrateur</option>
+         </select>
+
+         <input type="password" name="password" placeholder="Nouveau mot de passe (laisser vide pour conserver)"
+             class="w-full border p-2 rounded">
+
+         <input type="password" name="password_confirmation" placeholder="Confirmation du mot de passe"
+             class="w-full border p-2 rounded">
+
         <button class="bg-green-600 text-white px-4 py-2 rounded w-full hover:bg-green-700">
             Mettre à jour
         </button>

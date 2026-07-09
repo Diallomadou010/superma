@@ -8,6 +8,11 @@ use Illuminate\Http\Request;
 
 class FournisseurController extends Controller
 {
+    public function __construct()
+    {
+        $this->authorizeResource(Fournisseur::class, 'fournisseur');
+    }
+
     public function index()
     {
         $fournisseurs = Fournisseur::withCount('products')->latest()->paginate(15);

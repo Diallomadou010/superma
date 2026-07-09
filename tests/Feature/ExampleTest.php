@@ -14,6 +14,7 @@ class ExampleTest extends TestCase
     {
         $response = $this->get('/');
 
-        $response->assertStatus(200);
+        // La route '/' redirige vers le dashboard protégé, on attend donc un 302
+        $response->assertStatus(302);
     }
 }

@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Vente;
 use App\Models\Product;
 use App\Models\Client;
+use App\Services\TicketGenerator;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
@@ -12,6 +13,11 @@ use Illuminate\Support\Facades\Auth;
 
 class VenteController extends Controller
 {
+    public function __construct()
+    {
+        $this->authorizeResource(Vente::class, 'vente');
+    }
+
     /**
      * 📊 HISTORIQUE DES VENTES (dashboard caisse)
      */
@@ -29,9 +35,12 @@ class VenteController extends Controller
      */
    public function pos()
 {
-    $produits = Product::where('stock', '>', 0)->get();
+    $produits = Product::actif()->where('quantite_stock', '>', 0)->get();
+    $lastTicket = Vente::where('user_id', auth()->id())
+        ->latest('created_at')
+        ->first();
 
-    return view('pos.index', compact('produits'));
+    return view('pos.index', compact('produits', 'lastTicket'));
 }
 
     /**
@@ -124,9 +133,11 @@ class VenteController extends Controller
 
         DB::commit();
 
+        app(TicketGenerator::class)->generate($vente);
+
         return redirect()
             ->route('pos.receipt', $vente->id)
-            ->with('success', 'Vente enregistrée avec succès');
+            ->with('auto_print', true);
 
     } catch (\Exception $e) {
 
@@ -161,7 +172,10 @@ class VenteController extends Controller
 
    public function destroy($id)
 {
-    Vente::findOrFail($id)->delete();
+    $vente = Vente::findOrFail($id);
+    $this->authorize('delete', $vente);
+
+    $vente->delete();
 
     return redirect()->route('ventes.index')
         ->with('success', 'Vente supprimée avec succès.');
